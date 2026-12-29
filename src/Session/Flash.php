@@ -13,7 +13,13 @@ namespace ForestCityLabs\Framework\Session;
 
 class Flash
 {
-    private array $data = [];
+    /**
+     * @param array<string, string[]> $data Messages keyed by type.
+     */
+    public function __construct(
+        private array $data = [],
+    ) {
+    }
 
     public function addFlash(string $type, string $message): void
     {
@@ -38,16 +44,14 @@ class Flash
 
     public function isEmpty(): bool
     {
-        return (bool) (count($this->data) === 0);
+        return [] === $this->data;
     }
 
-    public function __serialize(): array
+    /**
+     * @return array<string, string[]>
+     */
+    public function toArray(): array
     {
         return $this->data;
-    }
-
-    public function __unserialize(array $data): void
-    {
-        $this->data = $data;
     }
 }

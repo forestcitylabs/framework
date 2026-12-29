@@ -19,7 +19,7 @@ jobs:
   build-test:
     strategy:
       matrix:
-        version: [8.2, 8.3, 8.4]
+        version: [8.3, 8.4, 8.5]
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
@@ -27,6 +27,7 @@ jobs:
     - uses: php-actions/phpunit@v3
       with:
         php_version: ${{matrix.version}}
+        php_extensions: ${{matrix.extensions}}
         version: 11
         args: "--no-coverage"
         test_suffix: Test.php
@@ -37,6 +38,8 @@ jobs:
     - uses: php-actions/composer@v6
     - uses: php-actions/phpunit@v3
       with:
+        # Xdebug has no PHP 8.6 build yet; move this up when it does.
+        php_version: 8.5
         php_extensions: xdebug
         coverage_cobertura: "coverage.xml"
         version: 11

@@ -49,16 +49,44 @@ class RequiresScopeTest extends TestCase
     #[Test]
     public function tokenDoesNotHaveScope(): void
     {
-        $attribute = new RequiresScope(['admin']);
-        $request = $this->createMock(ServerRequestInterface::class);
-        $token = $this->createMock(AccessTokenInterface::class);
-        $request->method('getAttribute')->with('_access_token')->willReturn($token);
-        $token->method('hasScope')->willReturn(false);
         $this->expectException(InsufficientScopeException::class);
-        $attribute->checkRequirement(
-            $request,
-            [],
-            $this->createMock(ReflectionFunctionAbstract::class)
-        );
+        $this->check(new RequiresScope(['admin']), ['read']);
+    }
+
+    #[Test]
+    public function tokenHasEveryRequiredScope(): void
+    {
+        $this->expectNotToPerformAssertions();
+        $this->check(new RequiresScope(['read', 'write']), ['read', 'write', 'admin']);
+    }
+
+    #[Test]
+    public function tokenMissingOneOfSeveralRequiredScopes(): void
+    {
+        $this->expectException(InsufficientScopeException::class);
+        $this->check(new RequiresScope(['read', 'write']), ['read']);
+    }
+
+    #[Test]
+    public function tokenHasOneOfAlternativeScopes(): void
+    {
+        $this->expectNotToPerformAssertions();
+        $this->check(new RequiresScope(['admin', 'write'], RequiresScope::OR), ['write']);
+    }
+
+    #[Test]
+    public function tokenHasNoneOfAlternativeScopes(): void
+    {
+        $this->expectException(InsufficientScopeException::class);
+        $this->check(new RequiresScope(['admin', 'write'], RequiresScope::OR), ['read']);
+    }
+
+    private function check(RequiresScope $attribute, array $granted): void
+    {
+        $token = $this->createConfiguredStub(AccessTokenInterface::class, ['getScopes' => $granted]);
+        $request = $this->createStub(ServerRequestInterface::class);
+        $request->method('getAttribute')->willReturn($token);
+
+        $attribute->checkRequirement($request, [], $this->createStub(ReflectionFunctionAbstract::class));
     }
 }

@@ -56,17 +56,16 @@ class RequiresScope implements RequirementInterface
         }
 
         // Iterate over defined scopes.
+        $granted = $access_token->getScopes();
         $result = false;
         foreach ($this->scopes as $scope) {
-            if (
-                $this->conjunction === self::AND
-                && !$access_token->hasScope($scope)
-            ) {
+            $has_scope = in_array($scope, $granted, true);
+            if ($this->conjunction === self::AND && !$has_scope) {
                 throw new InsufficientScopeException(sprintf(
                     'Scope "%s" is required to access this resource.',
                     $scope
                 ));
-            } elseif ($access_token->hasScope($scope)) {
+            } elseif ($has_scope) {
                 $result = true;
             }
         }

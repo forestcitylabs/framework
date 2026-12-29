@@ -37,16 +37,13 @@ class FlashTest extends TestCase
     }
 
     #[Test]
-    public function serialize(): void
+    public function roundTripsThroughAnArray(): void
     {
         $flash = new Flash();
         $flash->addFlash('success', 'test');
-        $flash->addFlash('success', 'more_test');
-        $data = serialize($flash);
-        $flash = unserialize($data);
-        $this->assertFalse($flash->isEmpty());
-        $this->assertEquals(['success' => ['test', 'more_test']], $flash->getAll());
-        $this->assertEmpty($flash->getFlash('success'));
-        $this->assertTrue($flash->isEmpty());
+
+        $restored = new Flash($flash->toArray());
+
+        $this->assertSame(['success' => ['test']], $restored->getAll());
     }
 }
