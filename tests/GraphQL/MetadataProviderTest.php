@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace ForestCityLabs\Framework\Tests\GraphQL;
 
+use BackedEnum;
 use ForestCityLabs\Framework\GraphQL\Attribute\AbstractType;
 use ForestCityLabs\Framework\GraphQL\Attribute\Argument;
 use ForestCityLabs\Framework\GraphQL\Attribute\EnumType;
@@ -29,6 +30,7 @@ use PHPUnit\Framework\TestCase;
 use Psr\Cache\CacheItemInterface;
 use Psr\Cache\CacheItemPoolInterface;
 use Spatie\Snapshots\MatchesSnapshots;
+use UnitEnum;
 
 #[CoversClass(MetadataProvider::class)]
 #[UsesClass(AbstractType::class)]
@@ -65,7 +67,7 @@ class MetadataProviderTest extends TestCase
             AppleController::class,
             BasketController::class,
         ]), $cache, $transformer);
-        $this->assertMatchesSnapshot($metadata_provider->getAllTypeMetadata());
+        $this->assertMatchesJsonSnapshot(self::normalize($metadata_provider->getAllTypeMetadata()));
 
         $valid = $metadata_provider->getTypeMetadata('Apple');
         $this->assertInstanceOf(AbstractType::class, $valid);
@@ -78,5 +80,29 @@ class MetadataProviderTest extends TestCase
 
         $invalid = $metadata_provider->getInputTypeMetadataByClassName('nope');
         $this->assertEquals(null, $invalid);
+    }
+
+    /**
+     * Turn metadata into sorted plain arrays, so the snapshot does not depend
+     * on the PHP version's property order or the YAML library's object dumping.
+     */
+    private static function normalize(mixed $value): mixed
+    {
+        if ($value instanceof UnitEnum) {
+            return $value instanceof BackedEnum
+                ? ['name' => $value->name, 'value' => $value->value]
+                : ['name' => $value->name];
+        }
+
+        if (is_object($value)) {
+            $value = method_exists($value, '__serialize') ? $value->__serialize() : get_object_vars($value);
+        }
+
+        if (is_array($value)) {
+            ksort($value);
+            return array_map(self::normalize(...), $value);
+        }
+
+        return $value;
     }
 }

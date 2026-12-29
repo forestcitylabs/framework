@@ -13,16 +13,9 @@ namespace ForestCityLabs\Framework\Utility;
 
 trait SerializerTrait
 {
-    /**
-     * Keys are sorted so the output does not depend on the PHP version's
-     * property ordering.
-     */
     public function __serialize(): array
     {
-        $data = get_object_vars($this);
-        ksort($data);
-
-        return $data;
+        return get_object_vars($this);
     }
 
     public function __unserialize(array $data): void

@@ -1,0 +1,453 @@
+{
+    "Apple": {
+        "class_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Apple",
+        "description": null,
+        "fields": {
+            "basket": {
+                "arguments": [],
+                "attribute_name": "basket",
+                "attribute_type": "property",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "basket",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Basket",
+                "not_null": true,
+                "type": "Basket"
+            },
+            "id": {
+                "arguments": [],
+                "attribute_name": "id",
+                "attribute_type": "property",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "id",
+                "native_type": "Ramsey\\Uuid\\UuidInterface",
+                "not_null": true,
+                "type": "ID"
+            },
+            "region": {
+                "arguments": [],
+                "attribute_name": "region",
+                "attribute_type": "property",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "region",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\RegionEnum",
+                "not_null": true,
+                "type": "RegionEnum"
+            },
+            "type": {
+                "arguments": [],
+                "attribute_name": "type",
+                "attribute_type": "property",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "type",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\AppleTypeEnum",
+                "not_null": true,
+                "type": "AppleTypeEnum"
+            }
+        },
+        "interfaces": {
+            "Fruit": "Fruit"
+        },
+        "name": "Apple"
+    },
+    "AppleInput": {
+        "arguments": {
+            "region": {
+                "attribute_name": "region",
+                "attribute_type": "property",
+                "class_name": null,
+                "description": null,
+                "list": false,
+                "name": "region",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\RegionEnum",
+                "not_null": true,
+                "type": "RegionEnum"
+            },
+            "type": {
+                "attribute_name": "type",
+                "attribute_type": "property",
+                "class_name": null,
+                "description": null,
+                "list": false,
+                "name": "type",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\AppleTypeEnum",
+                "not_null": true,
+                "type": "AppleTypeEnum"
+            }
+        },
+        "class_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Apple",
+        "description": null,
+        "name": "AppleInput"
+    },
+    "AppleTypeEnum": {
+        "class_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\AppleTypeEnum",
+        "description": null,
+        "name": "AppleTypeEnum",
+        "values": {
+            "Green_delicious": {
+                "case": {
+                    "name": "Green_delicious",
+                    "value": "green_delicious"
+                },
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "name": "Green_delicious"
+            },
+            "Macintosh": {
+                "case": {
+                    "name": "Macintosh",
+                    "value": "macintosh"
+                },
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "name": "Macintosh"
+            }
+        }
+    },
+    "Basket": {
+        "class_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Basket",
+        "description": null,
+        "fields": {
+            "apples": {
+                "arguments": [],
+                "attribute_name": "apples",
+                "attribute_type": "property",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": true,
+                "name": "apples",
+                "native_type": "Doctrine\\Common\\Collections\\Collection",
+                "not_null": true,
+                "type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Apple"
+            },
+            "id": {
+                "arguments": [],
+                "attribute_name": "id",
+                "attribute_type": "property",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "id",
+                "native_type": "Ramsey\\Uuid\\UuidInterface",
+                "not_null": true,
+                "type": "ID"
+            }
+        },
+        "interfaces": [],
+        "name": "Basket"
+    },
+    "BasketInput": {
+        "arguments": [],
+        "class_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Basket",
+        "description": null,
+        "name": "BasketInput"
+    },
+    "Fruit": {
+        "class_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Fruit",
+        "description": null,
+        "fields": {
+            "region": {
+                "arguments": [],
+                "attribute_name": "region",
+                "attribute_type": "property",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "region",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\RegionEnum",
+                "not_null": true,
+                "type": "RegionEnum"
+            }
+        },
+        "name": "Fruit"
+    },
+    "Mutation": {
+        "class_name": null,
+        "description": null,
+        "fields": {
+            "addApple": {
+                "arguments": {
+                    "apple": {
+                        "attribute_name": "apple",
+                        "attribute_type": "parameter",
+                        "class_name": null,
+                        "description": null,
+                        "list": false,
+                        "name": "apple",
+                        "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Apple",
+                        "not_null": true,
+                        "type": "AppleInput"
+                    },
+                    "id": {
+                        "attribute_name": "id",
+                        "attribute_type": "parameter",
+                        "class_name": null,
+                        "description": null,
+                        "list": false,
+                        "name": "id",
+                        "native_type": "Ramsey\\Uuid\\UuidInterface",
+                        "not_null": true,
+                        "type": "ID"
+                    }
+                },
+                "attribute_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Controller\\BasketController::addApple",
+                "attribute_type": "method",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "addApple",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Basket",
+                "not_null": true,
+                "type": "Basket"
+            },
+            "createBasket": {
+                "arguments": {
+                    "basket": {
+                        "attribute_name": "basket",
+                        "attribute_type": "parameter",
+                        "class_name": null,
+                        "description": null,
+                        "list": false,
+                        "name": "basket",
+                        "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Basket",
+                        "not_null": true,
+                        "type": "BasketInput"
+                    }
+                },
+                "attribute_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Controller\\BasketController::createBasket",
+                "attribute_type": "method",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "createBasket",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Basket",
+                "not_null": true,
+                "type": "Basket"
+            },
+            "removeApple": {
+                "arguments": {
+                    "id": {
+                        "attribute_name": "id",
+                        "attribute_type": "parameter",
+                        "class_name": null,
+                        "description": null,
+                        "list": false,
+                        "name": "id",
+                        "native_type": "Ramsey\\Uuid\\UuidInterface",
+                        "not_null": true,
+                        "type": "ID"
+                    }
+                },
+                "attribute_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Controller\\AppleController::removeApple",
+                "attribute_type": "method",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "removeApple",
+                "native_type": "Ramsey\\Uuid\\UuidInterface",
+                "not_null": true,
+                "type": "ID"
+            },
+            "removeBasket": {
+                "arguments": {
+                    "id": {
+                        "attribute_name": "id",
+                        "attribute_type": "parameter",
+                        "class_name": null,
+                        "description": null,
+                        "list": false,
+                        "name": "id",
+                        "native_type": "Ramsey\\Uuid\\UuidInterface",
+                        "not_null": true,
+                        "type": "ID"
+                    }
+                },
+                "attribute_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Controller\\BasketController::removeBasket",
+                "attribute_type": "method",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "removeBasket",
+                "native_type": "Ramsey\\Uuid\\UuidInterface",
+                "not_null": true,
+                "type": "ID"
+            },
+            "updateApple": {
+                "arguments": {
+                    "id": {
+                        "attribute_name": "id",
+                        "attribute_type": "parameter",
+                        "class_name": null,
+                        "description": null,
+                        "list": false,
+                        "name": "id",
+                        "native_type": "Ramsey\\Uuid\\UuidInterface",
+                        "not_null": true,
+                        "type": "ID"
+                    },
+                    "type": {
+                        "attribute_name": "type",
+                        "attribute_type": "parameter",
+                        "class_name": null,
+                        "description": null,
+                        "list": false,
+                        "name": "type",
+                        "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\AppleTypeEnum",
+                        "not_null": true,
+                        "type": "AppleTypeEnum"
+                    }
+                },
+                "attribute_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Controller\\AppleController::updateApple",
+                "attribute_type": "method",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "updateApple",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Apple",
+                "not_null": true,
+                "type": "Apple"
+            }
+        },
+        "interfaces": [],
+        "name": "Mutation"
+    },
+    "Query": {
+        "class_name": null,
+        "description": null,
+        "fields": {
+            "getApple": {
+                "arguments": {
+                    "id": {
+                        "attribute_name": "id",
+                        "attribute_type": "parameter",
+                        "class_name": null,
+                        "description": null,
+                        "list": false,
+                        "name": "id",
+                        "native_type": "Ramsey\\Uuid\\UuidInterface",
+                        "not_null": true,
+                        "type": "ID"
+                    }
+                },
+                "attribute_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Controller\\AppleController::getApple",
+                "attribute_type": "method",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "getApple",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Apple",
+                "not_null": false,
+                "type": "Apple"
+            },
+            "getApples": {
+                "arguments": [],
+                "attribute_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Controller\\AppleController::getApples",
+                "attribute_type": "method",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": true,
+                "name": "getApples",
+                "native_type": "array",
+                "not_null": true,
+                "type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Apple"
+            },
+            "getBasket": {
+                "arguments": {
+                    "id": {
+                        "attribute_name": "id",
+                        "attribute_type": "parameter",
+                        "class_name": null,
+                        "description": null,
+                        "list": false,
+                        "name": "id",
+                        "native_type": "Ramsey\\Uuid\\UuidInterface",
+                        "not_null": true,
+                        "type": "ID"
+                    }
+                },
+                "attribute_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Controller\\BasketController::getBasket",
+                "attribute_type": "method",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": false,
+                "name": "getBasket",
+                "native_type": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\Basket",
+                "not_null": false,
+                "type": "Basket"
+            },
+            "getBaskets": {
+                "arguments": [],
+                "attribute_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Controller\\BasketController::getBaskets",
+                "attribute_type": "method",
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "list": true,
+                "name": "getBaskets",
+                "native_type": "array",
+                "not_null": true,
+                "type": "Basket"
+            }
+        },
+        "interfaces": [],
+        "name": "Query"
+    },
+    "RegionEnum": {
+        "class_name": "ForestCityLabs\\Framework\\Tests\\Fixture\\Entity\\RegionEnum",
+        "description": null,
+        "name": "RegionEnum",
+        "values": {
+            "EQUATOR": {
+                "case": {
+                    "name": "EQUATOR"
+                },
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "name": "EQUATOR"
+            },
+            "NORTH": {
+                "case": {
+                    "name": "NORTH"
+                },
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "name": "NORTH"
+            },
+            "SOUTH": {
+                "case": {
+                    "name": "SOUTH"
+                },
+                "class_name": null,
+                "deprecation_reason": null,
+                "description": null,
+                "name": "SOUTH"
+            }
+        }
+    }
+}
