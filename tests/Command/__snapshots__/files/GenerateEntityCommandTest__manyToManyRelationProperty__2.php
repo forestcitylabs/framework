@@ -17,7 +17,7 @@ class Group
     #[ORM\Column(type: 'uuid_binary_ordered_time', unique: true)]
     private Uuid $id;
 
-    #[ORM\OneToMany(targetEntity: 'User', mappedBy: 'groups')]
+    #[ORM\ManyToMany(targetEntity: 'User', mappedBy: 'groups')]
     private Collection $users;
 
     public function getId(): Uuid

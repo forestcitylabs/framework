@@ -27,6 +27,7 @@ class BearerTokenAuthenticationMiddlewareTest extends TestCase
         // Create the token.
         $token = $this->createConfiguredStub(AccessTokenInterface::class, [
             'getExpiresAt' => new DateTimeImmutable('+1 day'),
+            'isActive' => true,
         ]);
 
         // Configure the repo.
