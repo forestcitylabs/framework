@@ -12,6 +12,8 @@ declare(strict_types=1);
 namespace ForestCityLabs\Framework\Middleware;
 
 use ForestCityLabs\Framework\Session\Flash;
+use ForestCityLabs\Framework\Session\Session;
+use LogicException;
 use Psr\Http\Message\ResponseInterface;
 use Psr\Http\Message\ServerRequestInterface;
 use Psr\Http\Server\MiddlewareInterface;
@@ -25,28 +27,23 @@ class FlashMiddleware implements MiddlewareInterface
         ServerRequestInterface $request,
         RequestHandlerInterface $handler
     ): ResponseInterface {
-        // Ensure we have a session.
-        $session = SessionMiddleware::getSessionFromRequest($request);
-
-        // Check if there's a flash in the session already.
-        if ($session->hasValue(self::FLASH_ATTRIBUTE)) {
-            $flash = $session->getValue(self::FLASH_ATTRIBUTE);
-            assert($flash instanceof Flash);
-        } else {
-            $flash = new Flash();
+        $session = Session::fromRequest($request);
+        if (null === $session) {
+            throw new LogicException('Session middleware is required for flash middlewares.');
         }
 
-        // Delegate the response with our flash.
+        $stored = $session->getValue(self::FLASH_ATTRIBUTE);
+        $flash = new Flash(is_array($stored) ? $stored : []);
+
         $response = $handler->handle($request->withAttribute(self::FLASH_ATTRIBUTE, $flash));
 
-        // Add flash to session if not empty.
-        if (!$flash->isEmpty()) {
-            $session->setValue(self::FLASH_ATTRIBUTE, $flash);
-        } elseif ($session->hasValue(self::FLASH_ATTRIBUTE)) {
+        // Keep unread messages for the next request.
+        if ($flash->isEmpty()) {
             $session->removeValue(self::FLASH_ATTRIBUTE);
+        } else {
+            $session->setValue(self::FLASH_ATTRIBUTE, $flash->toArray());
         }
 
-        // Return the response.
         return $response;
     }
 
