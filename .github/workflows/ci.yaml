@@ -20,6 +20,10 @@ jobs:
     strategy:
       matrix:
         version: [8.3, 8.4, 8.5, 8.6]
+        include:
+        # The PHP 8.6 image no longer bundles mbstring, which PHPUnit needs.
+        - version: 8.6
+          extensions: mbstring
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v3
@@ -27,6 +31,7 @@ jobs:
     - uses: php-actions/phpunit@v3
       with:
         php_version: ${{matrix.version}}
+        php_extensions: ${{matrix.extensions}}
         version: 11
         args: "--no-coverage"
         test_suffix: Test.php
