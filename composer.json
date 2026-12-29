@@ -35,7 +35,9 @@
         "twig/twig": "This package ships configuration that works with this package.",
         "predis/predis": "This package ships configuration that works with this package.",
         "doctrine/orm": "This package ships configuration that works with this package.",
-        "doctrine/migrations": "This package ships configuration that works with this package."
+        "doctrine/migrations": "This package ships configuration that works with this package.",
+        "doctrine/dbal": "Required for the DBAL session store.",
+        "league/flysystem": "Required for the Flysystem session store."
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
