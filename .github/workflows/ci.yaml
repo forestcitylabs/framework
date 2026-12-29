@@ -37,6 +37,8 @@ jobs:
     - uses: php-actions/composer@v6
     - uses: php-actions/phpunit@v3
       with:
+        # Xdebug has no PHP 8.6 build yet; move this up when it does.
+        php_version: 8.5
         php_extensions: xdebug
         coverage_cobertura: "coverage.xml"
         version: 11
